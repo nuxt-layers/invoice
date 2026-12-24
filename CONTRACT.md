@@ -1,6 +1,6 @@
-# Invoice public contract — Subscription consumption
+# Invoice public contract
 
-Target contract, version 1 (bounded facet only). The complete conceptual design remains authoritative for other consumers and operations. No implementation or release is asserted.
+Target contract, version 1 (two bounded facets only: Subscription consumption and the UUID Generator dependency). The complete conceptual design remains authoritative for other consumers and operations. No implementation or release is asserted.
 
 ## Subscription consumption facet v1
 
@@ -29,3 +29,15 @@ Times are UTC instants; decimal values are exact decimal strings with explicit c
 Requires invoice.document:read and exact document/party scope. The derived settlement projection is not proof of receipt, charge authorisation, refund or accounting recognition; underlying independently verified financial facts remain authoritative. Unknown balances are null, not zero.
 
 Conformance: verify authorised and denied scope, stale revision/expiry, missing/unknown facts, dependency outage, operation replay and conflicting key (where commands apply), minimised output, and independent mock behaviour. Production availability requires implementation and separate acceptance.
+
+## UUID Generator dependency facet
+
+**Status:** Target dependency facet only; not a complete artefact public contract, implementation or release. The respective approved conceptual design remains authoritative (architecture repository, `docs/capabilities/invoice/capability-record.md`). Other public interfaces, apart from the Subscription consumption facet above, are outside this scoped reconciliation.
+
+### UUID Generator dependency binding
+
+Provider: `UUIDGenerator` contract version 1 (`1.0.0-target`), root package `@nuxt-layers/uuid-generator`; consult its root `CONTRACT.md`. This is a required dependency for all modes. The published target is sufficient for implementation and isolated contract substitutes, not proof of installed or operational compatibility.
+
+Use the synchronous `generate-uuid` operation, `generateUuid(version)` with the owner's selected supported version (4 or 7); where no limiting version is specified, the provider default is 7. Accept only `result.ok === true` with the selected or default supported version, RFC variant 2, canonical lowercase `result.value.text` and matching 16-octet bytes; project the text to any existing owner-local ID-only binding. Do not change existing owner-local signatures or pass business context into the UUID library. No new host business service or provider API is implied.
+
+Refuse the affected new allocation or admission using the owner's existing failure result; do not fabricate an identifier or silently fall back. Map `ok: false` or invalid provider output safely at the owner boundary without disclosing raw identifiers or provider exceptions. The record owner enforces scope and atomic uniqueness; retry a confirmed collision only within its bounded policy, never overwrite, and preserve an already allocated identifier on command replay or import. UUID validity does not grant access, prove existence, or establish trusted time. Test-only substitutes reproduce both successful and failed typed results; operational use requires independently accepted compatible revisions.
