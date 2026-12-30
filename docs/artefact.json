@@ -1,0 +1,709 @@
+{
+  "schemaVersion": 1,
+  "profile": "conceptual",
+  "id": "invoice",
+  "name": "Invoice",
+  "description": "Owns issued and received invoice documents, numbering, revisions, delivery, disputes and document-level settlement allocation.",
+  "kind": "capability",
+  "subtype": "service",
+  "classification": "domain",
+  "ownership": "domain",
+  "designRecord": "docs/capabilities/invoice/capability-record.md",
+  "provides": [
+    {
+      "id": "invoice-issue",
+      "type": "service",
+      "description": "invoice issue within the stated ownership boundary."
+    },
+    {
+      "id": "supplier-invoice-intake",
+      "type": "service",
+      "description": "supplier invoice intake within the stated ownership boundary."
+    },
+    {
+      "id": "credit-debit-document",
+      "type": "service",
+      "description": "credit debit document within the stated ownership boundary."
+    },
+    {
+      "id": "invoice-dispute",
+      "type": "service",
+      "description": "invoice dispute within the stated ownership boundary."
+    },
+    {
+      "id": "document-settlement-status",
+      "type": "service",
+      "description": "document settlement status within the stated ownership boundary."
+    },
+    {
+      "id": "invoice-queries",
+      "type": "query",
+      "description": "Authorised current, historic, delivery, dispute, settlement and operation views."
+    },
+    {
+      "id": "invoice-http",
+      "type": "http-api",
+      "description": "Versioned HTTP mapping to the same guarded typed operations."
+    },
+    {
+      "id": "invoice-authority",
+      "type": "service",
+      "description": "Exclusive effective authority, fiscal series and controlled cut-over."
+    },
+    {
+      "id": "invoice-delivery",
+      "type": "service",
+      "description": "Rendition, dispatch and independently qualified acknowledgement."
+    },
+    {
+      "id": "invoice-evidence",
+      "type": "service",
+      "description": "Verified source evidence intake, allocation projection and reconciliation."
+    },
+    {
+      "id": "invoice-policy-facts",
+      "type": "query",
+      "description": "Minimum qualified scope and revision-bound procedure facts."
+    },
+    {
+      "id": "invoice-settings",
+      "type": "configuration",
+      "description": "Scoped governed setting declarations and effective revisions."
+    },
+    {
+      "id": "invoice-errors",
+      "type": "errors",
+      "description": "Stable source-owned error definitions and effect certainty."
+    },
+    {
+      "id": "invoice-events",
+      "type": "event",
+      "description": "Committed versioned invoice facts and durable source relay."
+    },
+    {
+      "id": "invoice-tasks",
+      "type": "port",
+      "description": "Scope-bound scheduled occurrence and recoverable work handlers."
+    },
+    {
+      "id": "invoice-report-source",
+      "type": "data",
+      "description": "Authorised source facts, measures, coverage and discovery contributions."
+    },
+    {
+      "id": "invoice-portability",
+      "type": "service",
+      "description": "Staged history-preserving imports, authorised exports and disposition."
+    },
+    {
+      "id": "invoice-health",
+      "type": "query",
+      "description": "Redacted readiness, work and reconciliation coverage."
+    },
+    {
+      "id": "invoice-presentation",
+      "type": "presentation",
+      "description": "Optional complete finance and recipient workspace and embedding."
+    },
+    {
+      "id": "help-resources",
+      "type": "data",
+      "description": "Source-owned contextual help and developer guidance."
+    },
+    {
+      "id": "internationalisation-resources",
+      "type": "data",
+      "description": "Source-owned localisable interface messages."
+    }
+  ],
+  "requires": [
+    {
+      "id": "identity",
+      "interface": "standing-query",
+      "optional": false,
+      "scope": "Protected operation",
+      "rationale": "Current trusted standing and scope"
+    },
+    {
+      "id": "authentication",
+      "interface": "authentication-assertion",
+      "optional": false,
+      "scope": "Protected operation",
+      "rationale": "Trusted current caller and assurance"
+    },
+    {
+      "id": "authentication",
+      "interface": "reauthentication",
+      "optional": false,
+      "scope": "High-risk protected operation",
+      "rationale": "Risk-qualified step-up"
+    },
+    {
+      "id": "authorisation",
+      "interface": "access-decision",
+      "optional": false,
+      "scope": "Protected operation",
+      "rationale": "Current resource decision"
+    },
+    {
+      "id": "party",
+      "interface": "party-reference",
+      "optional": false,
+      "scope": "Attributable issue and intake",
+      "rationale": "Qualified legal party reference"
+    },
+    {
+      "id": "party",
+      "interface": "representation-evidence",
+      "optional": false,
+      "scope": "Attributable issue and intake",
+      "rationale": "Qualified representation evidence"
+    },
+    {
+      "id": "clock",
+      "interface": "current-time",
+      "optional": false,
+      "scope": "All modes",
+      "rationale": "Qualified current time"
+    },
+    {
+      "id": "clock",
+      "interface": "temporal-arithmetic",
+      "optional": false,
+      "scope": "Date-dependent document rules",
+      "rationale": "Qualified due date and time arithmetic"
+    },
+    {
+      "id": "clock",
+      "interface": "time-zone-interpretation",
+      "optional": false,
+      "scope": "Date-dependent document rules",
+      "rationale": "Qualified legal civil zone"
+    },
+    {
+      "id": "configuration",
+      "interface": "setting-declaration",
+      "optional": false,
+      "scope": "All modes",
+      "rationale": "Source-owned declarations"
+    },
+    {
+      "id": "configuration",
+      "interface": "effective-settings",
+      "optional": false,
+      "scope": "All modes",
+      "rationale": "Valid effective configuration"
+    },
+    {
+      "id": "error-normalisation",
+      "interface": "normalise-error",
+      "optional": false,
+      "scope": "All modes",
+      "rationale": "Safe qualified failures"
+    },
+    {
+      "id": "random-signature",
+      "interface": "generate-uuid",
+      "optional": false,
+      "scope": "All modes",
+      "rationale": "Stable record identities"
+    },
+    {
+      "id": "cryptographic",
+      "interface": "content-digests",
+      "optional": false,
+      "scope": "All modes",
+      "rationale": "Verified document and operation digests"
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "qualified-constraint",
+      "optional": false,
+      "scope": "Applicable legal scope",
+      "rationale": "Qualified effective rules"
+    },
+    {
+      "id": "legal-compliance",
+      "interface": "hold-instruction",
+      "optional": false,
+      "scope": "Applicable retention scope",
+      "rationale": "Qualified hold instructions"
+    },
+    {
+      "id": "privacy",
+      "interface": "disclosure-constraint",
+      "optional": false,
+      "scope": "Protected disclosure",
+      "rationale": "Qualified disclosure constraints"
+    },
+    {
+      "id": "privacy",
+      "interface": "retention-coordination",
+      "optional": false,
+      "scope": "Retention and disposition",
+      "rationale": "Qualified disposition"
+    },
+    {
+      "id": "audit",
+      "interface": "evidence-intake",
+      "optional": false,
+      "scope": "Accountable modes",
+      "rationale": "Mandatory evidence guarantee"
+    },
+    {
+      "id": "logging",
+      "interface": "diagnostic-intake",
+      "optional": false,
+      "scope": "Operational binding",
+      "rationale": "Safe diagnostic sink"
+    },
+    {
+      "id": "storage",
+      "interface": "staged-transfer",
+      "optional": true,
+      "scope": "Original-byte intake and rendition",
+      "rationale": "Original and derivative bytes",
+      "absenceMode": "Affected byte-dependent operations held; other modes remain available."
+    },
+    {
+      "id": "storage",
+      "interface": "byte-integrity",
+      "optional": true,
+      "scope": "Original-byte intake and rendition",
+      "rationale": "Byte integrity",
+      "absenceMode": "No confirmed protected artifact without integrity evidence."
+    },
+    {
+      "id": "storage",
+      "interface": "file-delivery",
+      "optional": true,
+      "scope": "Document disclosure",
+      "rationale": "Scoped file delivery",
+      "absenceMode": "No byte disclosure; structured authorised queries remain."
+    },
+    {
+      "id": "content-security",
+      "interface": "assessment-request",
+      "optional": true,
+      "scope": "Original-byte intake and rendition",
+      "rationale": "Content assessment",
+      "absenceMode": "Quarantine/hold affected bytes."
+    },
+    {
+      "id": "content-security",
+      "interface": "eligibility",
+      "optional": true,
+      "scope": "Original-byte intake and rendition",
+      "rationale": "Qualified eligibility",
+      "absenceMode": "Quarantine/hold affected bytes."
+    },
+    {
+      "id": "export",
+      "interface": "render-document",
+      "optional": true,
+      "scope": "Printable or rendered document mode",
+      "rationale": "Derivative rendering",
+      "absenceMode": "No rendered document; hold where legally required."
+    },
+    {
+      "id": "template-engine",
+      "interface": "expand-template",
+      "optional": true,
+      "scope": "Printable or rendered document mode",
+      "rationale": "Versioned template expansion",
+      "absenceMode": "No rendered document; hold where legally required."
+    },
+    {
+      "id": "template-engine",
+      "interface": "validate-template",
+      "optional": true,
+      "scope": "Printable or rendered document mode",
+      "rationale": "Template validation",
+      "absenceMode": "No unsafe rendering."
+    },
+    {
+      "id": "integrations",
+      "interface": "provider-operation",
+      "optional": true,
+      "scope": "Connected authority or structured network exchange",
+      "rationale": "Qualified external operation",
+      "absenceMode": "Connected effect unavailable/unknown; no native failover."
+    },
+    {
+      "id": "integrations",
+      "interface": "callback-intake",
+      "optional": true,
+      "scope": "Connected authority or structured network exchange",
+      "rationale": "Verified callback",
+      "absenceMode": "Hold or reconcile affected effects."
+    },
+    {
+      "id": "integrations",
+      "interface": "synchronisation",
+      "optional": true,
+      "scope": "Connected authority or structured network exchange",
+      "rationale": "Verified read-back and reconciliation",
+      "absenceMode": "Hold unknown effect."
+    },
+    {
+      "id": "workflow",
+      "interface": "procedure-requirement-evidence",
+      "optional": true,
+      "scope": "Binding procedure applicable",
+      "rationale": "Qualified binding procedure evidence",
+      "absenceMode": "Affected procedure-controlled action held."
+    },
+    {
+      "id": "workflow",
+      "interface": "approval-outcome",
+      "optional": true,
+      "scope": "Binding procedure applicable",
+      "rationale": "Revision-bound approval evidence",
+      "absenceMode": "Affected procedure-controlled action held."
+    },
+    {
+      "id": "notifications",
+      "interface": "notice-intake",
+      "optional": true,
+      "scope": "Selected dispatch channel",
+      "rationale": "Recipient-bound dispatch",
+      "absenceMode": "No delivery claim; issue distinct unless required by law."
+    },
+    {
+      "id": "notifications",
+      "interface": "delivery-status",
+      "optional": true,
+      "scope": "Selected dispatch channel",
+      "rationale": "Verified dispatch status",
+      "absenceMode": "Delivery unknown; no inferred acknowledgement."
+    },
+    {
+      "id": "message-queue",
+      "interface": "message-handoff",
+      "optional": true,
+      "scope": "Distributed relay",
+      "rationale": "Transport of committed source events",
+      "absenceMode": "Owned outbox retained; direct authorised relay available."
+    },
+    {
+      "id": "scheduler",
+      "interface": "schedule-registration",
+      "optional": true,
+      "scope": "Unattended execution",
+      "rationale": "Scoped scheduling",
+      "absenceMode": "Manual eligible work remains; no untracked schedule."
+    },
+    {
+      "id": "scheduler",
+      "interface": "occurrence-dispatch",
+      "optional": true,
+      "scope": "Unattended execution",
+      "rationale": "Stable occurrence dispatch",
+      "absenceMode": "Manual eligible work remains."
+    },
+    {
+      "id": "ui",
+      "interface": "component-library",
+      "optional": true,
+      "scope": "Enabled presentation",
+      "rationale": "Accessible shared components",
+      "absenceMode": "Headless mode remains; native workspace unavailable."
+    },
+    {
+      "id": "theme-manager",
+      "interface": "effective-theme",
+      "optional": true,
+      "scope": "Enabled presentation",
+      "rationale": "Shared theme",
+      "absenceMode": "Headless mode remains; native workspace unavailable."
+    },
+    {
+      "id": "help",
+      "interface": "help-context-resolution",
+      "optional": true,
+      "scope": "Enabled presentation",
+      "rationale": "Context help resolution",
+      "absenceMode": "Headless and source help resources remain; enabled presentation not ready."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-read",
+      "optional": true,
+      "scope": "Selected cache mode",
+      "rationale": "Non-authoritative cache query",
+      "absenceMode": "Bypass cache."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-write",
+      "optional": true,
+      "scope": "Selected cache mode",
+      "rationale": "Non-authoritative cache write",
+      "absenceMode": "Bypass cache."
+    },
+    {
+      "id": "caching",
+      "interface": "cache-invalidation",
+      "optional": true,
+      "scope": "Selected cache mode",
+      "rationale": "Scoped invalidation",
+      "absenceMode": "Bypass affected cache."
+    },
+    {
+      "id": "localisation",
+      "interface": "translation-handoff",
+      "optional": true,
+      "scope": "Selected translation workflow",
+      "rationale": "Qualified translation handoff",
+      "absenceMode": "Native en-GB catalogue and original content remain."
+    },
+    {
+      "id": "observability",
+      "interface": "signal-intake",
+      "optional": true,
+      "scope": "Selected observability integration",
+      "rationale": "Qualified operational signals",
+      "absenceMode": "Redacted local health remains."
+    }
+  ],
+  "relationships": [
+    {
+      "target": "accounting",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "audit",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "billing",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "export",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "order",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "party",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "payment-gateway",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "publisher",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "subscription",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "pricing",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "logistics",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "booking",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "inventory",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "warehouse",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "reviews",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "checkout",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "identity",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "authentication",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "authorisation",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "clock",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "configuration",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "error-normalisation",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "random-signature",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "cryptographic",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "legal-compliance",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "privacy",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "logging",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "storage",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "content-security",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "template-engine",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "integrations",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "workflow",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "notifications",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "message-queue",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "scheduler",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "reporting",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "search",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "observability",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "caching",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "ui",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "theme-manager",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "help",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "localisation",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    },
+    {
+      "target": "content-editor",
+      "type": "information-exchange",
+      "rationale": "Scoped source-owned public cooperation; see canonical design."
+    }
+  ],
+  "governingDecisions": [
+    "ADR-0001",
+    "ADR-0002",
+    "ADR-0005",
+    "ADR-0006",
+    "ADR-0008",
+    "ADR-0009",
+    "ADR-0010",
+    "ADR-0011",
+    "ADR-0012",
+    "ADR-0016",
+    "ADR-0017",
+    "ADR-0018",
+    "ADR-0019",
+    "ADR-0021",
+    "ADR-0022"
+  ],
+  "unresolvedRelationships": []
+}
